@@ -39,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
   unreadWhatsAppCount,
   onSelectCategory,
 }) => {
-  const { totalItems, cartTotal } = useCart();
+  const { totalItems, subtotal } = useCart();
   const { totalWishlistItems } = useWishlist();
   const { user, logout, isAdmin, toggleAdminMode } = useAuth();
   
@@ -353,7 +353,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <div className="text-left">
                       <div className="text-xs font-bold text-stone-900">Shopping Bag</div>
                       <div className="text-[11px] text-stone-500">
-                        {totalItems > 0 ? `${totalItems} item(s) • ₹${cartTotal.toLocaleString("en-IN")}` : "Your bag is empty"}
+                        {totalItems > 0 ? `${totalItems} item(s) • ₹${subtotal.toLocaleString("en-IN")}` : "Your bag is empty"}
                       </div>
                     </div>
                   </div>
